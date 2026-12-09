@@ -279,10 +279,33 @@ header.top p{color:#dbeafe!important}
 #seqov .sq li{margin:3px 0;line-height:1.5}
 #seqov .sq li b{color:#4a2a7a}
 #seqov .sq .r{margin-top:6px;font-size:13px;color:#8a5a00;background:#fff6dc;border-radius:8px;padding:4px 8px}
+
+header.top{background:linear-gradient(135deg,#f6ecd8,#e8d5b0)!important;color:#3b2f1e!important;box-shadow:0 8px 24px rgba(120,90,40,.18)!important}
+header.top h1{color:#3b2f1e!important}
+header.top .eyebrow{color:#8a6a33!important}
+header.top .sub{color:#6b5530!important}
+header.top .fact{background:rgba(255,255,255,.6)!important;border-color:rgba(138,106,51,.3)!important;color:#3b2f1e!important}
+header.top .fact b{color:#8a6a33!important}
+header.top p{color:#6b5530!important}
+.bar i{background:#b8893d}
+#midpedia{background:#fbf5e8!important;border-color:#c9a46b!important}
+:root[data-theme="dark"] header.top{background:linear-gradient(135deg,#2e2718,#40351f)!important;color:#f3e7d0!important;box-shadow:none!important}
+:root[data-theme="dark"] header.top h1{color:#f3e7d0!important}
+:root[data-theme="dark"] header.top .eyebrow{color:#d9b877!important}
+:root[data-theme="dark"] header.top .sub,:root[data-theme="dark"] header.top p{color:#d8c9a8!important}
+:root[data-theme="dark"] header.top .fact{background:rgba(255,255,255,.08)!important;color:#f3e7d0!important}
+:root[data-theme="dark"] header.top .fact b{color:#d9b877!important}
+:root[data-theme="dark"] header.top .stat{background:#172224;color:#e2eded}
+:root[data-theme="dark"] #midpedia{background:#1c2426!important;border-color:#6b5530!important;color:var(--ink)}
+:root[data-theme="dark"] #midpedia div,:root[data-theme="dark"] #midpedia details,:root[data-theme="dark"] #midpedia p,:root[data-theme="dark"] #midpedia td{background:transparent!important;color:var(--ink)!important;border-color:#33474a!important}
+:root[data-theme="dark"] #midpedia span[style*="background:#2563eb"],:root[data-theme="dark"] #midpedia span[style*="background:#7c3aed"]{color:#fff!important}
+#themebtn{position:fixed;top:10px;inset-inline-end:10px;z-index:50;border:1px solid #c9a46b;background:#fbf5e8;color:#3b2f1e;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+:root[data-theme="dark"] #themebtn{background:#2e2718;color:#f3e7d0;border-color:#6b5530}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <button id="themebtn" type="button" aria-label="Toggle theme">🌙 Night | ليلي</button>
   <header class="top">
     <div class="eyebrow">Majmaah University · 1448 H (2026–2027)</div>
     <h1>PEDA 510 Study Hub</h1>
@@ -1461,5 +1484,11 @@ renderAll();
   document.getElementById("seqx").addEventListener("click",function(){ov.className=""});
 })();
 </script>
-</body>
+<script>
+(function(){var b=document.getElementById('themebtn'),r=document.documentElement;
+function set(t){if(t==='dark')r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
+b.textContent=t==='dark'?'☀️ Day | نهاري':'🌙 Night | ليلي';try{localStorage.setItem('peda-theme',t)}catch(e){}}
+var t='light';try{t=localStorage.getItem('peda-theme')||'light'}catch(e){}
+set(t);b.addEventListener('click',function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark')});})();
+</script></body>
 </html>
