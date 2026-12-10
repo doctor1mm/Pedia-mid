@@ -1447,7 +1447,7 @@ function renderList(){
     var m=inMid(tab,x);
     if(m!==lastM){
       var cnt=m?nm:items.length-nm;
-      var bn=el("div","midbar "+(m?"in":"out"),m?"<b>\u2705 In your Midterm | داخلة في الميد</b><span>"+cnt+"</span>":"<b>\u23f3 Not in the Midterm (study later) | مو داخلة في الميد (لاحقاً)</b><span>"+cnt+"</span>");
+      var bn=el("div","midbar "+(m?"in":"out"),m?"<b>\u2705 In your Midterm</b><span>"+cnt+"</span>":"<b>\u23f3 Not in the Midterm (study later)</b><span>"+cnt+"</span>");
       box.appendChild(bn); lastM=m; last=null;
     }
     if(state.theme==="all" && !state.q && x.t!==last){
