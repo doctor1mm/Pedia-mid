@@ -1301,7 +1301,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function renderTabs(){
   var box=document.getElementById("tabs"); box.innerHTML="";
   TABS.forEach(function(t){
-    var b=el("button","tab",esc(t.en)+"<small class='ar' lang='ar'>"+t.ar+"</small>");
+    var b=el("button","tab",esc(t.en));
     b.setAttribute("role","tab"); b.setAttribute("aria-selected", state.tab===t.id);
     b.onclick=function(){ state.tab=t.id; state.theme="all"; try{history.replaceState(null,"","#"+t.id);}catch(e){} renderAll(); };
     box.appendChild(b);
