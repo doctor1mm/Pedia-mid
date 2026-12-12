@@ -47,7 +47,7 @@ body:not(.reveal) .opt.ok{background:transparent;border-color:var(--line)}
 .grp{display:flex;align-items:center;gap:10px;font-size:16px;margin:20px 0 6px;padding-bottom:6px;border-bottom:2.5px solid}
 .grp span{width:14px;height:14px;border-radius:50%}
 .empty{text-align:center;color:var(--mut);padding:20px}
-</style><style id="rg">.rl,.gp{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.92em;line-height:1.5}.rl{background:#eef6ff;border-left:4px solid #3b82f6}.gp{background:#fff8e1;border-left:4px solid #f59e0b}:root[data-theme="dark"] .rl{background:#14253a}:root[data-theme="dark"] .gp{background:#33290f}</style>
+.opt{cursor:pointer}.opt.bad{background:#fde2e2;border-color:#d64545}:root[data-theme="dark"] .opt.bad{background:#3a1717;border-color:#e06666}.q.picked .opt{cursor:default}.hint{color:var(--mut);font-size:12px;margin:0 0 6px}</style><style id="rg">.rl,.gp{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.92em;line-height:1.5}.rl{background:#eef6ff;border-left:4px solid #3b82f6}.gp{background:#fff8e1;border-left:4px solid #f59e0b}:root[data-theme="dark"] .rl{background:#14253a}:root[data-theme="dark"] .gp{background:#33290f}</style>
 </head><body>
 <button id="themebtn">🌙 Night</button>
 <h1>PEDA 510 Question Bank</h1>
@@ -90,6 +90,7 @@ function render(){
   document.getElementById('list').innerHTML=out||'<p class="empty">No questions found.</p>'}
 function tabs(){document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]===cur?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')}
 document.getElementById('tabs').onclick=function(e){var t=e.target.getAttribute('data-t');if(t){cur=t;cat='all';tabs();chips();render()}};
+document.getElementById('list').addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;var q=o.closest('.q');if(!q||q.classList.contains('picked'))return;q.classList.add('picked','open');if(!o.classList.contains('ok'))o.classList.add('bad')});
 document.getElementById('search').oninput=render;
 document.getElementById('hs').onchange=function(){document.body.classList.toggle('hideseq',this.checked)};
 document.getElementById('sa').onchange=function(){document.body.classList.toggle('all',this.checked)};
