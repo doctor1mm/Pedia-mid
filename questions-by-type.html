@@ -51,7 +51,7 @@ body:not(.reveal) .opt.ok{background:transparent;border-color:var(--line)}
 </head><body>
 <button id="themebtn">🌙 Night</button>
 <h1>PEDA 510 Question Bank by Type</h1>
-<p class="sub">Same questions, sorted by what they ask: management, diagnosis, labs and more. Answers hidden until you tap.</p>
+<p class="sub">Same questions, sorted by what they ask: management, diagnosis, labs and more. Answers hidden until you tap. Total: 361 questions.</p>
 <div class="legend"><p>L = Lecture · CD = Case Discussion · S = Seminar (the tag on each question shows where it comes from)</p><p>❓ MCQ = Multiple Choice Question</p><p>⭐ SEQ = Short Essay Question</p><p>🔁 = repeated in past exams</p></div>
 <div class="tools">
 <input id="search" placeholder="Search questions (e.g. asthma, L 12, CD 10)">
@@ -80,14 +80,16 @@ function curData(){return DATA.filter(function(c){return c.k===cur})[0]}
 function render(){
   var term=document.getElementById('search').value.trim().toLowerCase();
   var C=curData(),out='<div class="cdesc">'+esc(C.desc)+'</div>',tot=0;
-  var list=C.qs.filter(function(q){return !term||(q.q+' '+q.src.join(' ')+' '+q.opts.join(' ')).toLowerCase().indexOf(term)>-1});
-  tot=list.length;
+  var hs=document.getElementById('hs').checked;
+  var list=C.qs.filter(function(q){if(hs&&q.type==='seq')return false;return !term||(q.q+' '+q.src.join(' ')+' '+q.opts.join(' ')).toLowerCase().indexOf(term)>-1});
+  tot=list.length;var mc=list.filter(function(q){return q.type==='mcq'}).length;
+  out+='<div class="cdesc" style="text-align:center;font-weight:800;color:var(--ink)">'+tot+' of '+C.qs.length+' questions · ❓ '+mc+' MCQ · ⭐ '+(tot-mc)+' SEQ</div>';
   out+=list.map(qhtml).join('');
   document.getElementById('list').innerHTML=tot?out:'<p class="empty">No questions found.</p>'}
 function tabs(){document.getElementById('tabs').innerHTML=DATA.map(function(c){return '<button class="tab'+(c.k===cur?' on':'')+'" data-t="'+c.k+'">'+esc(c.en)+'<small>'+esc(c.ar)+' · '+c.qs.length+'</small></button>'}).join('')}
 document.getElementById('tabs').onclick=function(e){var b=e.target.closest('.tab');if(b){cur=b.getAttribute('data-t');tabs();render();window.scrollTo(0,document.getElementById('tabs').offsetTop)}};
 document.getElementById('search').oninput=render;
-document.getElementById('hs').onchange=function(){document.body.classList.toggle('hideseq',this.checked)};
+document.getElementById('hs').onchange=function(){document.body.classList.toggle('hideseq',this.checked);render()};
 document.getElementById('sa').onchange=function(){document.body.classList.toggle('all',this.checked)};
 var tb=document.getElementById('themebtn');
 function setT(t){document.documentElement.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☀️ Day':'🌙 Night';try{localStorage.setItem('peda-theme',t)}catch(e){}}
